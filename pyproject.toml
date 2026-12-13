@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nepalmap"
+dynamic = ["version"]
+description = "Maps of Nepal from your data in one line: provinces, 77 districts and local units, with place names matched however they are written (Kavre, काभ्रे, Kavrepalanchok District)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Anmol Adhikari", email = "anmoladhikari03@gmail.com" }]
+keywords = ["nepal", "map", "choropleth", "districts", "provinces", "municipalities", "geojson", "matplotlib",
+            "data-visualization", "pandas", "nepali", "gis", "census"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
+dependencies = ["pandas>=1.5", "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+nepali = ["shuddha>=0.1.1"]
+dev = ["pytest>=7", "ruff", "build", "twine", "shuddha>=0.1.1"]
+
+[project.urls]
+Homepage = "https://github.com/AnmolAdhikari/nepalmap"
+Issues = "https://github.com/AnmolAdhikari/nepalmap/issues"
+
+[tool.hatch.version]
+path = "src/nepalmap/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nepalmap"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "NOTICE.md", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/nepalmap"]
+addopts = "-ra --doctest-modules"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["build"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
