@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.10", pandas: "pandas==2.0.*", np: "numpy<2", extra: "" }
+          - { python: "3.12", pandas: "pandas", np: "numpy", extra: "shuddha" }
+          - { python: "3.13", pandas: "pandas", np: "numpy", extra: "shuddha" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . pytest ruff "${{ matrix.pandas }}" "${{ matrix.np }}"
+      - if: matrix.extra != ''
+        run: pip install ${{ matrix.extra }}
+      - run: ruff check .
+      - run: pytest
